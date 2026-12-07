@@ -45,14 +45,18 @@ change the behavior, change it once, then run:
 ```bash
 ./check-adapter-drift.sh
 ```
+Or in Windows PowerShell:
+```powershell
+.\check-adapter-drift.ps1
+```
 
 to confirm every adapter still points at the canonical file instead of
 having picked up its own copy of the rules.
 
 ## Install
 
-> On Windows, the shell scripts (`install.sh`, `check-adapter-drift.sh`) run
-> via Git Bash, WSL, or MSYS2 — not plain PowerShell.
+> On Windows, `install.sh` requires Git Bash, WSL, or MSYS2. For drift
+> checks in PowerShell, run `.\check-adapter-drift.ps1`.
 
 **Claude Code (recommended) — plugin marketplace, no clone needed:**
 ```
@@ -145,12 +149,11 @@ current.
 Manual, everywhere. Type **`/docwarden`** in tools with a slash-command
 adapter (Claude Code, OpenCode, Copilot, Cursor, Antigravity), or say
 **"update the docs"** / **"run docwarden"** in any tool — Codex uses the
-phrase since it has no repo-scoped slash commands. None of these auto-run
-on commit — that
-still requires a CI check (see the earlier `docs-check.yml` example) if
-you want true zero-touch enforcement. This package is the on-demand
-repair tool that all your tools share identically; the CI check is the
-guardrail that catches it when nobody runs the repair tool at all.
+phrase since it has no repo-scoped slash commands. None of these auto-run on commit — that still requires a CI check
+(see [templates/docs-check.yml](templates/docs-check.yml)) if you want true
+zero-touch enforcement. This package is the on-demand repair tool that
+all your tools share identically; the CI check is the guardrail that
+catches it when nobody runs the repair tool at all.
 
 ## How to Use
 
@@ -171,9 +174,10 @@ run docwarden
 ```
 
 **First run on a repo with no `AGENTS.md`** → init mode. It analyzes the
-codebase and creates `AGENTS.md` plus the full 13-file `docs/*` suite
-(see `skills/docwarden/references/init-prompt.md` for the complete spec —
-OVERVIEW with 21 sections, ARCHITECTURE, FEATURES, API, DATABASE, etc.).
+codebase and creates `AGENTS.md`, `CHANGELOG.md`, and only the `docs/*`
+files the project justifies (see `skills/docwarden/references/init-prompt.md`
+for the complete spec — OVERVIEW with 21 sections, ARCHITECTURE, FEATURES,
+and conditional API, DATABASE, COMPONENTS, DEPLOYMENT).
 It ends with a summary of what was created, and any sections marked
 "Requires Product Owner Input".
 
@@ -200,6 +204,10 @@ affected `docs/*.md` files and `CHANGELOG.md`, and reports:
 
 ```bash
 ./check-adapter-drift.sh
+```
+Or in Windows PowerShell:
+```powershell
+.\check-adapter-drift.ps1
 ```
 Run this after editing anything under `skills/docwarden/`, or before
 opening a PR — CI runs it automatically on every push.

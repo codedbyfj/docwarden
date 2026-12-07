@@ -1,6 +1,6 @@
 # Master Documentation Initialization Prompt
 
-Copy-paste this into any AI IDE (Antigravity, Copilot, Codex, OpenCode, Cursor, Claude Code) at the root of a repository. It is language-agnostic and initializes the complete AI-friendly documentation suite — `AGENTS.md` plus all 13 files under `docs/` — strictly from the actual codebase. Zero placeholders, fully portable.
+Copy-paste this into any AI IDE (Antigravity, Copilot, Codex, OpenCode, Cursor, Claude Code) at the root of a repository. It is language-agnostic and initializes the AI-friendly documentation suite — `AGENTS.md`, `CHANGELOG.md`, and the `docs/` files the codebase actually justifies — strictly from the actual codebase. Zero placeholders, fully portable.
 
 ---
 
@@ -54,27 +54,29 @@ The contract every AI agent reads first. Must include:
 - The documentation update mapping from Step 6 below
 
 ======================================================================
-STEP 3 — CREATE THE FULL DOCUMENTATION SUITE (docs/)
+STEP 3 — CREATE THE DOCUMENTATION SUITE (docs/ + CHANGELOG.md)
 ======================================================================
 
-Create ALL of the following files. Each one is generated from the actual
-codebase — no placeholders, no "just in case" filler.
+Create `CHANGELOG.md` at the repository root, plus the core `docs/` files
+below. For domain-specific files (marked "if detected" below), create them
+only when Step 1 detected that capability in the codebase — no placeholders,
+no "just in case" filler.
 
-| File | Purpose | Key content |
-| :--- | :--- | :--- |
-| docs/README.md | Documentation Hub | Central table of contents, quick links, maintenance rules |
-| docs/PROJECT.md | Technical Specifications | Environment requirements, tech stack matrix, step-by-step local setup guide |
-| docs/OVERVIEW.md | Business & Product Overview | The 21 sections listed in Step 4 |
-| docs/ARCHITECTURE.md | System Architecture | Mermaid topology diagram, sequence lifecycles, error resilience design |
-| docs/FEATURES.md | Functional Specs | Features grouped by module, related files, dependencies |
-| docs/WORKFLOWS.md | Sequence Workflows | Step-by-step flows with Mermaid sequence diagrams |
-| docs/API.md | API & Integrations | Routes, webhook endpoints, request/response shapes, third-party vendor contracts |
-| docs/DATABASE.md | Data Models & Schemas | Mermaid ER diagram, tables (columns, types, indices, foreign keys), migration chronology |
-| docs/COMPONENTS.md | UI Component Architecture | Component tree, state management, props, emitted events, rendering engines |
-| docs/DEPLOYMENT.md | Deployment & Infrastructure | Manifests (e.g. vapor.yml, Docker), S3/CORS rules, environment matrix, deployment steps |
-| docs/TROUBLESHOOTING.md | Operations Runbook | Failure-mode tables, common errors, API resolutions, recovery commands |
-| docs/CHANGELOG.md | Version History | Keep a Changelog: Added / Changed / Fixed / Removed / Security / Performance |
-| docs/AI_GUIDE.md | AI Knowledge Base | System design rationale, reusable helper index, pattern rules, AI guardrails |
+| File | When to create | Purpose | Key content |
+| :--- | :--- | :--- | :--- |
+| CHANGELOG.md | Always (repo root) | Version History | Keep a Changelog: Added / Changed / Fixed / Removed / Security / Performance |
+| docs/README.md | Always | Documentation Hub | Central table of contents, quick links, maintenance rules |
+| docs/PROJECT.md | Always | Technical Specifications | Environment requirements, tech stack matrix, step-by-step local setup guide |
+| docs/OVERVIEW.md | Always | Business & Product Overview | The 21 sections listed in Step 4 |
+| docs/ARCHITECTURE.md | Always | System Architecture | Mermaid topology diagram, sequence lifecycles, error resilience design |
+| docs/FEATURES.md | Always | Functional Specs | Features grouped by module, related files, dependencies |
+| docs/WORKFLOWS.md | If multi-step workflows/jobs detected | Sequence Workflows | Step-by-step flows with Mermaid sequence diagrams |
+| docs/API.md | If API/webhooks detected | API & Integrations | Routes, webhook endpoints, request/response shapes, third-party vendor contracts |
+| docs/DATABASE.md | If database/schemas detected | Data Models & Schemas | Mermaid ER diagram, tables (columns, types, indices, foreign keys), migration chronology |
+| docs/COMPONENTS.md | If reusable UI components detected | UI Component Architecture | Component tree, state management, props, emitted events, rendering engines |
+| docs/DEPLOYMENT.md | If deploy/CI/Docker configs detected | Deployment & Infrastructure | Manifests (e.g. vapor.yml, Docker), S3/CORS rules, environment matrix, deployment steps |
+| docs/TROUBLESHOOTING.md | Always | Operations Runbook | Failure-mode tables, common errors, API resolutions, recovery commands |
+| docs/AI_GUIDE.md | Always | AI Knowledge Base | System design rationale, reusable helper index, pattern rules, AI guardrails |
 
 ======================================================================
 STEP 4 — docs/OVERVIEW.md: BUSINESS & PRODUCT PERSPECTIVE
@@ -125,13 +127,13 @@ STEP 6 — DOCUMENTATION UPDATE MAPPING (put this inside AGENTS.md)
 
 | Trigger Event | Target Files to Update |
 | :--- | :--- |
-| New feature added | docs/FEATURES.md, docs/CHANGELOG.md, docs/OVERVIEW.md (if scope changes) |
+| New feature added | docs/FEATURES.md, CHANGELOG.md, docs/OVERVIEW.md (if scope changes) |
 | API route / webhook changed | docs/API.md, docs/WORKFLOWS.md |
 | Database migration added/edited | docs/DATABASE.md |
 | Architecture / system design changed | docs/ARCHITECTURE.md, docs/WORKFLOWS.md, AGENTS.md |
 | Frontend component added/edited | docs/COMPONENTS.md |
 | Deployment / serverless config changed | docs/DEPLOYMENT.md, docs/PROJECT.md |
-| Bug fixed | docs/CHANGELOG.md, docs/TROUBLESHOOTING.md |
+| Bug fixed | CHANGELOG.md, docs/TROUBLESHOOTING.md |
 
 ======================================================================
 STEP 7 — QUALITY RULES

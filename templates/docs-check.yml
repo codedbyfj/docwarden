@@ -1,0 +1,28 @@
+name: docs-check
+
+on:
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  docs-check:
+    if: "!contains(github.event.pull_request.labels.*.name, 'skip-docs')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check for doc updates
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          CHANGED=$(git diff --name-only "origin/${BASE_REF}...HEAD")
+          CODE_CHANGED=$(echo "$CHANGED" | grep -Ev '^(docs/|\.github/|.*\.md$)' || true)
+          DOCS_CHANGED=$(echo "$CHANGED" | grep -E '^(docs/|CHANGELOG\.md$|AGENTS\.md$)' || true)
+
+          if [ -n "$CODE_CHANGED" ] && [ -z "$DOCS_CHANGED" ]; then
+            echo "::error::Code changed without updating docs/ or CHANGELOG.md. Run /docwarden or add the 'skip-docs' label."
+            exit 1
+          fi
+          echo "Docs check passed."

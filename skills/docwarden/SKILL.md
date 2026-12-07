@@ -1,6 +1,6 @@
 ---
 name: docwarden
-description: Use when the user asks to sync, update, refresh, initialize, or set up project documentation — e.g. "update the docs", "sync docs with latest changes", "run docwarden", "run docwarden", "docs are out of date", "set up docs for this project", "initialize documentation". Handles both first-time setup (no AGENTS.md yet) and ongoing sync against an existing AGENTS.md. Manually triggered, not automatic.
+description: Use when the user asks to sync, update, refresh, initialize, or set up project documentation — e.g. "update the docs", "sync docs with latest changes", "run docwarden", "docs are out of date", "set up docs for this project", "initialize documentation". Handles both first-time setup (no AGENTS.md yet) and ongoing sync against an existing AGENTS.md. Manually triggered, not automatic.
 ---
 
 # docwarden
@@ -24,11 +24,11 @@ Check whether `AGENTS.md` exists at the repository root.
 
 - **Missing → Init mode.** Read `references/init-prompt.md` in this
   skill's folder and follow it exactly to analyze the repo and create
-  `AGENTS.md` plus the full 13-file `docs/*` suite. Do not paraphrase or
-  reinvent that logic — that file is the canonical initialization
-  procedure. Once it completes, stop here for this run; report what was
-  created and tell the user to invoke docwarden again after their next
-  round of changes to keep things updated.
+  `AGENTS.md` plus only the `docs/*` files the project justifies (and
+  `CHANGELOG.md`). Do not paraphrase or reinvent that logic — that file
+  is the canonical initialization procedure. Once it completes, stop here
+  for this run; report what was created and tell the user to invoke
+  docwarden again after their next round of changes to keep things updated.
 - **Exists → Sync mode.** Continue to Step 1 below.
 
 ## Step 1 — Load the contract (sync mode)
@@ -61,9 +61,10 @@ Check whether `AGENTS.md` exists at the repository root.
 1. For each doc file in the list, open it and update only the sections
    relevant to the actual change. Do not rewrite unrelated sections and
    do not regenerate the whole file from scratch.
-2. Always update `CHANGELOG.md` with a dated entry summarizing what
-   changed, using whatever category headers AGENTS.md/CHANGELOG.md
-   already use (Added/Changed/Fixed/etc.).
+2. Always update `CHANGELOG.md` at the repository root (or
+   `docs/CHANGELOG.md` if the repo already uses that path) with a dated
+   entry summarizing what changed, using whatever category headers
+   AGENTS.md/CHANGELOG.md already use (Added/Changed/Fixed/etc.).
 3. If a change has no documentation impact, do not touch any file for
    it — but include it in the final report as "no doc update needed"
    with a one-line reason.
